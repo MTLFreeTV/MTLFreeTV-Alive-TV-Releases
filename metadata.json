@@ -1,0 +1,6 @@
+{
+  "name": "OpenIPTV - Live TV & Stream Player",
+  "description": "Broadcast-grade live IPTV streaming web application inspired by the native LibVLC Android player. Featuring worldwide regional feeds, instant M3U parsing, HLS playback, favorites persistence, and channel discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

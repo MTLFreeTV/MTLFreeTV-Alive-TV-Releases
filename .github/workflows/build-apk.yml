@@ -1,0 +1,43 @@
+name: Build Alive TV APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build Alive TV Debug APK
+        working-directory: android
+        env:
+          CHARTBOOST_APP_ID: ${{ secrets.CHARTBOOST_APP_ID }}
+          CHARTBOOST_APP_SIGNATURE: ${{ secrets.CHARTBOOST_APP_SIGNATURE }}
+        run: >
+          gradle assembleDebug
+          -PCHARTBOOST_APP_ID="$CHARTBOOST_APP_ID"
+          -PCHARTBOOST_APP_SIGNATURE="$CHARTBOOST_APP_SIGNATURE"
+
+      - name: Copy AliveTV-debug.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AliveTV-debug.apk
+
+      - name: Upload AliveTV-debug.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: AliveTV-debug-apk
+          path: AliveTV-debug.apk
